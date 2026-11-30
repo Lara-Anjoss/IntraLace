@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7efff">
+    <title>Contato | IntraLace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="wrap nav">
+        <a class="brand" href="index.html">IntraLace</a>
+
+        <nav>
+               <a href="index.html">Início</a>
+               <a href="sobre.html">Sobre</a>
+               <a href="desafio.html">Desafios</a>
+               <a href="como-funciona.html">Como funciona</a>
+               <a href="beneficios.html">Benefícios</a>
+               <a href="seguranca.html">Segurança</a>
+               <a href="escolas.html">Biblioteca de escolas</a>
+        </nav> 
+
+        <a class="contact-link" href="contato.html">Entre em contato</a>
+    </div>
+</header>
+
+<main>
+
+    <section class="contact-hero wrap">
+        <div class="contact-intro">
+            <span class="contact-label">ESTAMOS AQUI PARA VOCÊ</span>
+
+            <h1>
+                Vamos conversar?
+                <span>Adoramos ouvir novas ideias.</span>
+            </h1>
+
+            <p>
+                Tem alguma dúvida, sugestão ou quer conhecer melhor
+                o IntraLace? Entre em contato com a nossa equipe.
+                Será um prazer conversar!
+            </p>
+
+            <div class="contact-decoration">
+                <div class="contact-decoration-icon">✉</div>
+                <div>
+                    <strong>Uma conversa pode aproximar pessoas.</strong>
+                    <span>Estamos construindo uma comunidade melhor.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-illustration">
+            <div class="contact-circle">
+                <div class="contact-envelope">✉</div>
+                <span class="contact-spark spark-one">✦</span>
+                <span class="contact-spark spark-two">✧</span>
+                <span class="contact-spark spark-three">♡</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section wrap">
+
+        <div class="contact-info">
+            <span class="contact-label">FALE COM A GENTE</span>
+
+            <h2>Como podemos ajudar?</h2>
+
+            <p>
+                Escolha o assunto que melhor representa sua mensagem.
+                Queremos entender suas necessidades e ouvir o que
+                você tem a dizer.
+            </p>
+
+            <div class="contact-info-card">
+                <div class="contact-info-icon">💬</div>
+                <div>
+                    <h3>Dúvidas e sugestões</h3>
+                    <p>
+                        Compartilhe suas ideias e ajude a melhorar
+                        a experiência do IntraLace.
+                    </p>
+                </div>
+            </div>
+
+            <div class="contact-info-card">
+                <div class="contact-info-icon">🏫</div>
+                <div>
+                    <h3>Instituições de ensino</h3>
+                    <p>
+                        Quer conhecer o projeto e entender como
+                        sua escola pode participar?
+                    </p>
+                </div>
+            </div>
+
+            <div class="contact-info-card">
+                <div class="contact-info-icon">🛡️</div>
+                <div>
+                    <h3>Segurança e suporte</h3>
+                    <p>
+                        Para assuntos delicados, procure também
+                        um responsável ou profissional da escola.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-card">
+            <div class="contact-form-heading">
+                <h2>Envie uma mensagem</h2>
+                <p>Preencha os campos abaixo.</p>
+            </div>
+
+            <form id="contactForm">
+
+                <div class="contact-field">
+                    <label for="nome">Seu nome</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Como podemos chamar você?"
+                        required
+                    >
+                </div>
+
+                <div class="contact-field">
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="seuemail@exemplo.com"
+                        required
+                    >
+                </div>
+
+                <div class="contact-field">
+                    <label for="tipo">Sobre o que deseja conversar?</label>
+                    <select id="tipo" name="tipo" required>
+                        <option value="">Selecione um assunto</option>
+                        <option value="Dúvida">Dúvida</option>
+                        <option value="Sugestão">Sugestão</option>
+                        <option value="Parceria com escola">Parceria com escola</option>
+                        <option value="Suporte">Suporte</option>
+                        <option value="Outro assunto">Outro assunto</option>
+                    </select>
+                </div>
+
+                <div class="contact-field">
+                    <label for="mensagem">Sua mensagem</label>
+                    <textarea
+                        id="mensagem"
+                        name="mensagem"
+                        rows="5"
+                        placeholder="Escreva sua mensagem..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="contact-submit" id="submitButton">
+                    Enviar mensagem →
+                </button>
+
+                <p class="contact-form-note">
+                    Ao enviar, suas informações serão utilizadas apenas
+                    para esta demonstração.
+                </p>
+
+                <div id="successMessage" role="status" aria-live="polite" hidden>
+                    <span class="success-icon">✓</span>
+                    <h3>Mensagem enviada!</h3>
+                    <p>
+                        Obrigada pelo contato! Sua mensagem foi registrada
+                        nesta demonstração do IntraLace.
+                    </p>
+                    <button type="button" id="newMessageButton">
+                        Enviar outra mensagem
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+    </section>
+
+    <section class="contact-bottom">
+        <div class="wrap contact-bottom-content">
+            <div>
+                <span class="contact-label">INTRALACE</span>
+                <h2>Conectar é só o começo.</h2>
+                <p>
+                    Juntos, podemos construir uma comunidade
+                    escolar mais próxima, participativa e acolhedora.
+                </p>
+            </div>
+
+            <a href="index.html" class="contact-back-button">
+                Voltar ao início →
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="wrap">
+        <p>© 2026 IntraLace — Conectando pessoas, aproximando histórias.</p>
+    </div>
+</footer>
+
+<style>
+    #successMessage {
+        margin-top: 22px;
+        padding: 25px;
+        border: 1px solid #d9c2ee;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #f3e8ff, #fff7fd);
+        text-align: center;
+        animation: messageAppear .35s ease;
+    }
+
+    #successMessage[hidden] {
+        display: none;
+    }
+
+    .success-icon {
+        display: flex;
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 12px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #7026a9;
+        color: white;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    #successMessage h3 {
+        margin-bottom: 8px;
+        color: #4c147b;
+        font-size: 20px;
+    }
+
+    #successMessage p {
+        color: #82718f;
+        line-height: 1.6;
+        margin-bottom: 16px;
+    }
+
+    #newMessageButton {
+        border: none;
+        border-radius: 30px;
+        padding: 11px 20px;
+        background: #7026a9;
+        color: white;
+        font-family: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    #newMessageButton:hover {
+        background: #4c147b;
+        transform: translateY(-2px);
+    }
+
+    @keyframes messageAppear {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<script>
+    const contactForm = document.getElementById("contactForm");
+    const successMessage = document.getElementById("successMessage");
+    const submitButton = document.getElementById("submitButton");
+    const newMessageButton = document.getElementById("newMessageButton");
+
+    contactForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        if (!contactForm.checkValidity()) {
+            contactForm.reportValidity();
+            return;
+        }
+
+        successMessage.hidden = false;
+        submitButton.hidden = true;
+
+        successMessage.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    });
+
+    newMessageButton.addEventListener("click", function() {
+        contactForm.reset();
+        successMessage.hidden = true;
+        submitButton.hidden = false;
+    });
+</script>
+
+</body>
+</html>

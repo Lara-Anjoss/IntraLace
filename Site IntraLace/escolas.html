@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7efff">
+<title>Escolas | IntraLace</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.escolas-page{background:#faf7ff;min-height:100vh;color:#39234a}
+.escolas-main{width:min(1180px,calc(100% - 40px));margin:auto;padding:40px 0 75px}
+.escolas-page header{width:100%;position:relative;z-index:100}
+.escolas-page header .wrap.nav{width:min(1200px,calc(100% - 48px));max-width:1200px;margin:0 auto;padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:25px;box-sizing:border-box}
+.escolas-page header .brand{flex-shrink:0;text-decoration:none}
+.escolas-page header nav{display:flex;align-items:center;justify-content:flex-end;gap:25px;flex-wrap:nowrap;margin:0;padding:0}
+.escolas-page header nav a{white-space:nowrap;text-decoration:none}
+.escolas-page header nav .contact-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:12px;background:#7026a9;color:#fff;font-weight:800}
+.escolas-page header nav .contact-link:hover{background:#4c147b}
+.escolas-hero{background:linear-gradient(125deg,#351052,#7026a9 65%,#a65bd2);color:#fff;padding:52px;border-radius:28px;position:relative;overflow:hidden}
+.escolas-hero:after{content:"🏫";position:absolute;right:65px;bottom:5px;font-size:115px;opacity:.13}
+.escolas-hero small{background:#ffffff20;border:1px solid #ffffff40;padding:8px 14px;border-radius:30px;font-weight:800;letter-spacing:1px}
+.escolas-hero h1{font-family:Outfit,sans-serif;font-size:clamp(34px,5vw,52px);line-height:1.1;margin:24px 0 12px;color:#fff}
+.escolas-hero p{max-width:610px;color:#f0e5f8;line-height:1.8;margin:0;font-size:15px}
+.escolas-info{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.escolas-info span{background:#ffffff19;border:1px solid #ffffff30;padding:10px 15px;border-radius:12px;font-size:13px;font-weight:750}
+.escolas-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:45px 0 20px}
+.escolas-heading h2{font-family:Outfit,sans-serif;color:#351052;font-size:27px;margin:0 0 6px}
+.escolas-heading p{margin:0;color:#91839b;font-size:14px}
+.escolas-heading-actions{display:flex;align-items:center;gap:12px}
+.escolas-total{background:#f0e4fa;color:#7026a9;border-radius:12px;padding:11px 15px;font-size:13px;font-weight:800;white-space:nowrap}
+.btn-cadastrar-escola{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 19px;border-radius:12px;background:#7026a9;color:#fff;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap;transition:.2s}
+.btn-cadastrar-escola:hover{background:#4c147b;transform:translateY(-2px)}
+.btn-cadastrar-escola span{font-size:19px;line-height:1}
+.escolas-tools{display:grid;grid-template-columns:1fr 190px;gap:12px;margin-bottom:16px}
+.escolas-search,.escolas-sort{height:52px;border:1px solid #e9dcf2;border-radius:14px;background:#fff;color:#50375f;font:inherit;outline:none;box-sizing:border-box}
+.escolas-search{padding:0 18px;width:100%}
+.escolas-sort{padding:0 14px}
+.escolas-search:focus,.escolas-sort:focus{border-color:#a65bd2;box-shadow:0 0 0 4px #a65bd21c}
+.escolas-filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:25px}
+.escolas-filters button{border:1px solid #e9dcf2;background:#fff;color:#806b8e;border-radius:30px;padding:10px 16px;font-size:12px;font-weight:800;cursor:pointer;transition:.2s}
+.escolas-filters button:hover{border-color:#a65bd2;color:#7026a9}
+.escolas-filters button.active{background:#7026a9;color:white;border-color:#7026a9}
+.escolas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.escola-card{background:#fff;border:1px solid #eee4f5;border-radius:19px;overflow:hidden;transition:.25s;box-shadow:0 5px 18px #44205a08}
+.escola-card:hover{transform:translateY(-5px);box-shadow:0 15px 30px #44205a15}
+.escola-capa{height:175px;background:linear-gradient(135deg,#eee0fb,#f9f3ff);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.escola-capa img{width:100%;height:100%;object-fit:cover}
+.escola-placeholder{font-size:48px;opacity:.65}
+.escola-rede{position:absolute;top:12px;left:12px;background:#fff;color:#7026a9;border-radius:30px;padding:7px 10px;font-size:10px;font-weight:850;text-transform:uppercase}
+.escola-conteudo{padding:18px}
+.escola-bairro{color:#a080b3;font-size:12px;font-weight:750;margin-bottom:9px}
+.escola-conteudo h3{font-family:Outfit,sans-serif;color:#3e2450;font-size:17px;line-height:1.35;margin:0 0 12px;min-height:46px}
+.escola-abrir{width:100%;border:0;border-radius:11px;background:#f3eafb;color:#7026a9;padding:12px;font-weight:800;cursor:pointer;transition:.2s}
+.escola-abrir:hover{background:#7026a9;color:white}
+.school-tag{display:inline-block;background:#f0e4fa;color:#7026a9;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800;margin-bottom:12px}
+.escolas-vazio{display:none;text-align:center;background:#fff;border:1px dashed #d8c2e9;border-radius:18px;padding:45px 20px;color:#8b7797}
+.escolas-vazio strong{display:block;color:#51256d;font-size:18px;margin:10px}
+.escolas-nota{margin-top:35px;padding:20px 23px;border-radius:16px;background:#f1e8fa;color:#786487;font-size:12px;line-height:1.7}
+.escolas-nota strong{color:#51256d}
+.escola-modal{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:20px}
+.escola-modal.aberto{display:flex}
+.escola-fundo{position:absolute;inset:0;background:#24102fbb;backdrop-filter:blur(5px)}
+.escola-modal-box{position:relative;background:#fff;width:min(470px,100%);padding:30px;border-radius:23px;box-shadow:0 20px 60px #0003}
+.escola-modal-box h2{font-family:Outfit,sans-serif;color:#351052;margin:0 0 15px}
+.escola-modal-box p{color:#786987;line-height:1.7;font-size:14px}
+.escola-fechar{position:absolute;right:15px;top:12px;border:0;background:#f3eafb;color:#7026a9;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+@media(max-width:900px){
+.escolas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.escolas-page header .wrap.nav{flex-wrap:wrap;justify-content:center}
+.escolas-page header nav{width:100%;justify-content:center;flex-wrap:wrap;gap:12px 18px}
+}
+@media(max-width:600px){
+.escolas-main{width:calc(100% - 28px);padding-top:25px}
+.escolas-hero{padding:35px 24px}
+.escolas-hero:after{right:15px;font-size:70px}
+.escolas-hero p{font-size:13px}
+.escolas-heading{align-items:flex-start;flex-direction:column}
+.escolas-heading-actions{width:100%;flex-wrap:wrap}
+.btn-cadastrar-escola{flex:1}
+.escolas-tools{grid-template-columns:1fr}
+.escolas-grid{grid-template-columns:1fr}
+.escola-capa{height:190px}
+.escolas-page header .wrap.nav{width:calc(100% - 28px)}
+.escolas-page header nav{gap:12px}
+}
+</style>
+</head>
+
+<body class="escolas-page">
+
+<header>
+    <div class="wrap nav">
+        <a class="brand" href="index.html">
+            <span class="brand-mark">I</span>
+            <span>IntraLace</span>
+        </a>
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="desafio.html">Desafios</a>
+            <a href="como-funciona.html">Como funciona</a>
+            <a href="beneficios.html">Benefícios</a>
+            <a href="seguranca.html">Segurança</a>
+        </nav>
+    </div>
+</header>
+
+<main class="escolas-main">
+
+<section class="escolas-hero">
+    <small>✦ BIBLIOTECA INTRALACE</small>
+    <h1>Escolas de<br>Camaçari</h1>
+    <p>Conheça instituições de ensino do nosso município. Pesquise por nome, explore os bairros e descubra a diversidade da comunidade escolar de Camaçari.</p>
+    <div class="escolas-info">
+        <span>📍 Camaçari – Bahia</span>
+        <span id="totalHero">📚 50 instituições nesta seleção</span>
+        <span>💜 Comunidade escolar</span>
+    </div>
+</section>
+
+<section>
+    <div class="escolas-heading">
+        <div>
+            <h2>Encontre uma escola</h2>
+            <p>Pesquise pelo nome ou filtre pela rede de ensino.</p>
+        </div>
+        <div class="escolas-heading-actions">
+            <div class="escolas-total" id="totalEscolas">50 escolas</div>
+            <a href="cadastro-escola.html" class="btn-cadastrar-escola">
+                <span>＋</span> Cadastrar nova escola
+            </a>
+        </div>
+    </div>
+
+    <div class="escolas-tools">
+        <input class="escolas-search" id="pesquisaEscola" type="search" placeholder="🔎 Digite o nome de uma escola...">
+        <select class="escolas-sort" id="ordemEscolas">
+            <option value="az">Ordem: A até Z</option>
+            <option value="za">Ordem: Z até A</option>
+        </select>
+    </div>
+
+    <div class="escolas-filters">
+        <button class="active" data-filtro="Todas">Todas</button>
+        <button data-filtro="Municipal">Municipais</button>
+        <button data-filtro="Estadual">Estaduais</button>
+        <button data-filtro="Federal">Federais</button>
+        <button data-filtro="Privada">Particulares</button>
+        <button data-filtro="Pública">Públicas</button>
+        <button data-filtro="Profissionalizante">Profissionalizantes</button>
+    </div>
+
+    <div class="escolas-grid" id="listaEscolas"></div>
+
+    <div class="escolas-vazio" id="escolasVazio">
+        <div style="font-size:38px">🔎</div>
+        <strong>Nenhuma escola encontrada</strong>
+        Tente outro nome ou selecione outro filtro.
+    </div>
+</section>
+
+<div class="escolas-nota">
+    <strong>Sobre os dados:</strong> esta biblioteca reúne instituições cadastradas na seleção original e novas sugestões enviadas pelo formulário. As informações enviadas por visitantes precisam ser conferidas antes de serem consideradas oficiais.
+</div>
+
+</main>
+
+<div class="escola-modal" id="modalEscola">
+    <div class="escola-fundo" id="fundoModal"></div>
+    <div class="escola-modal-box">
+        <button class="escola-fechar" id="fecharModal">×</button>
+        <h2 id="modalNome"></h2>
+        <p id="modalRede"></p>
+        <p id="modalBairro"></p>
+        <p id="modalDescricao">Instituição localizada no município de Camaçari, Bahia.</p>
+        <p id="modalEmail"></p>
+    </div>
+</div>
+
+<script>
+// ESCOLAS ORIGINAIS — as 50 instituições foram mantidas.
+const escolasOriginais = [
+{nome:"Colégio Estadual de Tempo Integral Mascarenhas de Camaçari",rede:"Estadual",bairro:"Alto da Cruz"},
+{nome:"Colégio Estadual de Tempo Integral de Vilas de Abrantes",rede:"Estadual",bairro:"Vila de Abrantes"},
+{nome:"Colégio Estadual Camaçari",rede:"Estadual",bairro:"Centro"},
+{nome:"Colégio Estadual Polivalente de Camaçari",rede:"Estadual",bairro:"Centro"},
+{nome:"Colégio Estadual de Tempo Integral Gonçalo Muniz",rede:"Estadual",bairro:"Camaçari de Dentro"},
+{nome:"Centro Territorial de Educação Profissional da Região Metropolitana",rede:"Estadual",bairro:"Centro"},
+{nome:"SENAI Camaçari",rede:"Privada",bairro:"Jardim Limoeiro"},
+{nome:"Centro Educacional Marques de Abrantes",rede:"Municipal",bairro:"Vila de Abrantes"},
+{nome:"Escola Amélia Rodrigues",rede:"Municipal",bairro:"Monte Gordo"},
+{nome:"Escola Municipal Virgínia Reis Tude",rede:"Municipal",bairro:"Verdes Horizontes"},
+{nome:"Colégio Estadual de Tempo Integral de Monte Gordo",rede:"Estadual",bairro:"Monte Gordo"},
+{nome:"Escola Municipal Anísio Teixeira",rede:"Municipal",bairro:"Gleba E"},
+{nome:"Colégio Municipal São Thomaz de Cantuária",rede:"Municipal",bairro:"Centro"},
+{nome:"Escola SESI Milton Santos",rede:"Privada",bairro:"Jardim Limoeiro"},
+{nome:"Colégio Estadual Professora Nadir Araújo Copque",rede:"Estadual",bairro:"Arembepe"},
+{nome:"Escola Eliza Dias de Azevedo",rede:"Municipal",bairro:"Vila de Abrantes"},
+{nome:"Centro Educacional Barra do Pojuca",rede:"Municipal",bairro:"Barra do Pojuca"},
+{nome:"Colégio Evangélico Vida Nova",rede:"Privada",bairro:"Vila de Abrantes"},
+{nome:"Centro Educacional Yolanda Pires",rede:"Municipal",bairro:"Jardim Limoeiro"},
+{nome:"Centro Educacional Maria Quitéria",rede:"Municipal",bairro:"Ponto Certo"},
+{nome:"Educandário Nossa Senhora Aparecida (ENSA)",rede:"Privada",bairro:"Gleba B"},
+{nome:"Escola Municipal Ilay Garcia Ellery",rede:"Municipal",bairro:"Novo Horizonte"},
+{nome:"Centro Educacional Villa Lobos",rede:"Privada",bairro:"Catu de Abrantes"},
+{nome:"Verônica Damião Beserra",rede:"Privada",bairro:"Vila de Abrantes"},
+{nome:"Colégio Municipal Professora Lídia Coelho Pinto",rede:"Municipal",bairro:"Arembepe"},
+{nome:"Colégio Estadual de Tempo Integral de Barra de Pojuca",rede:"Estadual",bairro:"Barra de Pojuca"},
+{nome:"Escola Municipal Edivaldo Machado Boaventura",rede:"Municipal",bairro:"Centro"},
+{nome:"Centro Educacional Monteiro Lobato",rede:"Municipal",bairro:"Camaçari de Dentro"},
+{nome:"Escola Municipal Giltonia Pereira de Souza",rede:"Municipal",bairro:"Arembepe"},
+{nome:"Escola Municipal Alberto Ferreira Brandão",rede:"Municipal",bairro:"Gleba H"},
+{nome:"Escola Municipal Parque Verde",rede:"Municipal",bairro:"Parque Verde"},
+{nome:"Escola Nova Geração",rede:"Privada",bairro:"Jardim Brasília"},
+{nome:"Centro Educacional Tancredo Neves",rede:"Municipal",bairro:"Jauá"},
+{nome:"Centro Educacional Darcy Ribeiro",rede:"Municipal",bairro:"Barra do Jacuípe"},
+{nome:"Escola Municipal Denise Tavares",rede:"Municipal",bairro:"Gleba B"},
+{nome:"Centro de Educação Municipal de Camaçari",rede:"Municipal",bairro:"PHOC II"},
+{nome:"Centro Educacional Reitor Edgard Santos",rede:"Municipal",bairro:"Gleba A"},
+{nome:"IFBA - Campus Camaçari",rede:"Federal",bairro:"Jardim Limoeiro"},
+{nome:"Escola Municipal Maclina Maria da Glória",rede:"Municipal",bairro:"Vila de Abrantes"},
+{nome:"Escola Municipal Helena Celestino Magalhães",rede:"Municipal",bairro:"Gravatá"},
+{nome:"Escola Municipal Padre Paulo Maria Tonucci",rede:"Municipal",bairro:"Novo Horizonte"},
+{nome:"Escola Municipal Luís Rogério de Souza",rede:"Municipal",bairro:"Gleba C"},
+{nome:"Centro Educacional Jorge Amado",rede:"Privada",bairro:"Jardim Limoeiro"},
+{nome:"Escola Batista",rede:"Privada",bairro:"Nova Abrantes"},
+{nome:"Escola Municipal Cleusa Maria de Carvalho Moreira",rede:"Municipal",bairro:"Camaçari de Dentro"},
+{nome:"Escola Municipal Fonte da Caixa",rede:"Municipal",bairro:"Vila de Abrantes"},
+{nome:"Escola Soma Ltda",rede:"Privada",bairro:"Vila de Abrantes"},
+{nome:"Centro Educacional Educar Brincando",rede:"Privada",bairro:"Gleba C"},
+{nome:"Escola Municipal Caminho do Mar",rede:"Municipal",bairro:"Barra do Jacuípe"},
+{nome:"Escola Nossa Senhora da Conceição (ENSC)",rede:"Privada",bairro:"Gleba C"}
+];
+
+// LÊ AS NOVAS ESCOLAS SALVAS PELO FORMULÁRIO
+const CHAVE = "intralace_escolas_cadastradas";
+let escolasNovas = [];
+
+try {
+    escolasNovas = JSON.parse(localStorage.getItem(CHAVE) || "[]");
+
+    if (!Array.isArray(escolasNovas)) {
+        escolasNovas = [];
+    }
+} catch (erro) {
+    console.error("Erro ao carregar escolas cadastradas:", erro);
+    escolasNovas = [];
+}
+
+// JUNTA AS 50 ORIGINAIS COM AS NOVAS
+const escolas = [
+    ...escolasOriginais,
+    ...escolasNovas.map(escola => ({
+        nome: escola.nome,
+        rede: escola.tipo || escola.rede || "Pública",
+        bairro: escola.bairro || escola.cidade || "Camaçari",
+        estado: escola.estado || "BA",
+        email: escola.email || "",
+        descricao: escola.descricao || escola.mensagem || "",
+        nova: true
+    }))
+];
+
+const lista = document.getElementById("listaEscolas");
+const pesquisa = document.getElementById("pesquisaEscola");
+const ordem = document.getElementById("ordemEscolas");
+const total = document.getElementById("totalEscolas");
+const totalHero = document.getElementById("totalHero");
+const vazio = document.getElementById("escolasVazio");
+
+let filtroAtual = "Todas";
+
+function escapar(texto) {
+    return String(texto || "").replace(/[&<>"']/g, caractere => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[caractere]);
+}
+
+function renderizar() {
+    let resultado = [...escolas];
+    const termo = pesquisa.value.trim().toLocaleLowerCase("pt-BR");
+
+    if (filtroAtual !== "Todas") {
+        resultado = resultado.filter(e =>
+            String(e.rede).toLocaleLowerCase("pt-BR") === filtroAtual.toLocaleLowerCase("pt-BR")
+        );
+    }
+
+    if (termo) {
+        resultado = resultado.filter(e =>
+            String(e.nome).toLocaleLowerCase("pt-BR").includes(termo) ||
+            String(e.bairro).toLocaleLowerCase("pt-BR").includes(termo) ||
+            String(e.rede).toLocaleLowerCase("pt-BR").includes(termo)
+        );
+    }
+
+    resultado.sort((a, b) =>
+        ordem.value === "az"
+            ? a.nome.localeCompare(b.nome, "pt-BR")
+            : b.nome.localeCompare(a.nome, "pt-BR")
+    );
+
+    lista.innerHTML = resultado.map(e => {
+        const indice = escolas.indexOf(e);
+        const local = e.nova
+            ? `${e.bairro}${e.estado ? " - " + e.estado : ""}`
+            : `${e.bairro} · Camaçari`;
+
+        return `
+        <article class="escola-card">
+            <div class="escola-capa">
+                <span class="escola-placeholder">🏫</span>
+                <span class="escola-rede">${escapar(e.rede)}</span>
+            </div>
+            <div class="escola-conteudo">
+                <div class="escola-bairro">📍 ${escapar(local)}</div>
+                <h3>${escapar(e.nome)}</h3>
+                ${e.nova ? '<span class="school-tag">Nova instituição</span>' : ''}
+                <button class="escola-abrir" onclick="abrirEscola(${indice})">
+                    Ver informações →
+                </button>
+            </div>
+        </article>`;
+    }).join("");
+
+    total.textContent = `${escolas.length} ${escolas.length === 1 ? "escola" : "escolas"}`;
+    totalHero.textContent = `📚 ${escolas.length} instituições nesta seleção`;
+
+    vazio.style.display = resultado.length ? "none" : "block";
+    lista.style.display = resultado.length ? "grid" : "none";
+}
+
+function abrirEscola(indice) {
+    const e = escolas[indice];
+
+    document.getElementById("modalNome").textContent = e.nome;
+    document.getElementById("modalRede").textContent = "Rede de ensino: " + e.rede;
+
+    const local = e.nova
+        ? `${e.bairro}${e.estado ? " - " + e.estado : ""}`
+        : `${e.bairro}, Camaçari - BA`;
+
+    document.getElementById("modalBairro").textContent = "📍 " + local;
+
+    document.getElementById("modalDescricao").textContent =
+        e.descricao || "Instituição localizada no município de Camaçari, Bahia.";
+
+    document.getElementById("modalEmail").textContent =
+        e.email ? "Contato informado: " + e.email : "";
+
+    document.getElementById("modalEscola").classList.add("aberto");
+    document.body.style.overflow = "hidden";
+}
+
+function fecharEscola() {
+    document.getElementById("modalEscola").classList.remove("aberto");
+    document.body.style.overflow = "";
+}
+
+pesquisa.addEventListener("input", renderizar);
+ordem.addEventListener("change", renderizar);
+
+document.querySelectorAll("[data-filtro]").forEach(botao => {
+    botao.addEventListener("click", () => {
+        document.querySelectorAll("[data-filtro]").forEach(b =>
+            b.classList.remove("active")
+        );
+
+        botao.classList.add("active");
+        filtroAtual = botao.dataset.filtro;
+        renderizar();
+    });
+});
+
+document.getElementById("fecharModal").addEventListener("click", fecharEscola);
+document.getElementById("fundoModal").addEventListener("click", fecharEscola);
+
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") fecharEscola();
+});
+
+renderizar();
+</script>
+
+</body>
+</html>

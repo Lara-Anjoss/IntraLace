@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administração | IntraLace</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Nunito Sans', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f8f5fc;
+            color: #352342;
+        }
+
+        .admin-header {
+            background: linear-gradient(120deg, #351052, #7026a9);
+            color: white;
+            padding: 25px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .admin-header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .admin-header p {
+            margin: 5px 0 0;
+            opacity: .8;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 40px auto;
+        }
+
+        .welcome {
+            margin-bottom: 28px;
+        }
+
+        .welcome h2 {
+            color: #351052;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .welcome p {
+            color: #81758c;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 18px;
+            border: 1px solid #eee5f6;
+        }
+
+        .stat-card span {
+            color: #887a94;
+            font-size: 14px;
+        }
+
+        .stat-card h3 {
+            color: #7026a9;
+            font-size: 32px;
+            margin: 8px 0 0;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            color: #351052;
+        }
+
+        .refresh-button,
+        .logout {
+            padding: 11px 17px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 800;
+        }
+
+        .refresh-button {
+            background: #f0e4fa;
+            color: #7026a9;
+        }
+
+        .logout {
+            background: transparent;
+            color: white;
+            border: 1px solid #ffffff80;
+        }
+
+        .request-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .request-card {
+            background: white;
+            border: 1px solid #eee5f6;
+            border-radius: 18px;
+            padding: 23px;
+        }
+
+        .request-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .request-card h3 {
+            color: #4c147b;
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .request-card p {
+            color: #81758c;
+            font-size: 14px;
+            margin: 8px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .pendente {
+            background: #fff2d8;
+            color: #a66b00;
+        }
+
+        .aprovada {
+            background: #e2f7eb;
+            color: #21834c;
+        }
+
+        .rejeitada {
+            background: #ffe5e8;
+            color: #c13d50;
+        }
+
+        .request-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .request-actions button {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .approve {
+            background: #7026a9;
+            color: white;
+        }
+
+        .reject {
+            background: #fce9ed;
+            color: #bd4054;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .empty, .message {
+            background: white;
+            border: 1px solid #eee5f6;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            color: #81758c;
+        }
+
+        .login-area {
+            max-width: 420px;
+            margin: 80px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 22px;
+            box-shadow: 0 10px 35px #35105212;
+        }
+
+        .login-area h2 {
+            color: #351052;
+            margin-top: 0;
+        }
+
+        .login-area p {
+            color: #81758c;
+            font-size: 14px;
+        }
+
+        .login-area input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e5d9ef;
+            border-radius: 11px;
+            margin: 10px 0;
+            outline: none;
+        }
+
+        .login-area button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 11px;
+            background: #7026a9;
+            color: white;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media(max-width: 650px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .request-top,
+            .section-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="admin-header">
+    <div>
+        <h1>IntraLace | Administração</h1>
+        <p>Painel de gerenciamento da plataforma</p>
+    </div>
+
+    <button class="logout hidden" id="logoutButton">Sair da conta</button>
+</header>
+
+<section class="login-area" id="loginArea">
+    <h2>Acesso administrativo</h2>
+    <p>Entre com sua conta administrativa autorizada.</p>
+
+    <form id="loginForm">
+        <input type="email" id="adminEmail" placeholder="E-mail" required>
+        <input type="password" id="adminPassword" placeholder="Senha" required>
+        <button type="submit" id="loginButton">Entrar no painel</button>
+    </form>
+
+    <p id="loginMessage"></p>
+</section>
+
+<main class="container hidden" id="adminPanel">
+
+    <div class="welcome">
+        <h2>Bem-vinda à administração!</h2>
+        <p>Gerencie as solicitações de cadastro das escolas do IntraLace.</p>
+    </div>
+
+    <section class="stats">
+        <div class="stat-card">
+            <span>Solicitações pendentes</span>
+            <h3 id="pendingCount">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <span>Escolas aprovadas</span>
+            <h3 id="approvedCount">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <span>Solicitações rejeitadas</span>
+            <h3 id="rejectedCount">0</h3>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>Solicitações de escolas</h2>
+            <button class="refresh-button" id="refreshButton">Atualizar lista</button>
+        </div>
+
+        <div class="request-list" id="requestList">
+            <div class="empty">Carregando solicitações...</div>
+        </div>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
+<script>
+    const ADMIN_EMAIL = "julia.f.nunes@ba.estudante.senai.br";
+    const client = window.supabaseClient;
+
+    const loginArea = document.getElementById("loginArea");
+    const adminPanel = document.getElementById("adminPanel");
+    const loginMessage = document.getElementById("loginMessage");
+    const requestList = document.getElementById("requestList");
+    const logoutButton = document.getElementById("logoutButton");
+
+    function escapar(valor) {
+        return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[caractere]);
+    }
+
+    function mostrarPainel() {
+        loginArea.classList.add("hidden");
+        adminPanel.classList.remove("hidden");
+        logoutButton.classList.remove("hidden");
+        carregarSolicitacoes();
+    }
+
+    function mostrarLogin() {
+        adminPanel.classList.add("hidden");
+        loginArea.classList.remove("hidden");
+        logoutButton.classList.add("hidden");
+    }
+
+    async function verificarSessao() {
+        const { data, error } = await client.auth.getSession();
+
+        if (error) {
+            loginMessage.textContent = "Não foi possível verificar o acesso.";
+            return;
+        }
+
+        const user = data.session?.user;
+
+        if (user && user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+            mostrarPainel();
+        } else {
+            if (user) await client.auth.signOut();
+            mostrarLogin();
+        }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const email = document.getElementById("adminEmail").value.trim();
+        const password = document.getElementById("adminPassword").value;
+        const button = document.getElementById("loginButton");
+
+        if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+            loginMessage.textContent = "E-mail não autorizado.";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Entrando...";
+
+        const { data, error } = await client.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        button.disabled = false;
+        button.textContent = "Entrar no painel";
+
+        if (error || data.user?.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+            loginMessage.textContent = "E-mail ou senha inválidos.";
+            return;
+        }
+
+        loginMessage.textContent = "";
+        mostrarPainel();
+    });
+
+    logoutButton.addEventListener("click", async () => {
+        await client.auth.signOut();
+        mostrarLogin();
+    });
+
+    async function carregarSolicitacoes() {
+        requestList.innerHTML = '<div class="empty">Carregando...</div>';
+
+        const { data, error } = await client
+            .from("solicitacoes_escolas")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            requestList.innerHTML = `
+                <div class="message">
+                    Erro ao carregar solicitações. Verifique as permissões do Supabase.
+                </div>
+            `;
+            console.error(error);
+            return;
+        }
+
+        const solicitacoes = data || [];
+
+        document.getElementById("pendingCount").textContent =
+            solicitacoes.filter(item => item.status === "pendente").length;
+
+        document.getElementById("approvedCount").textContent =
+            solicitacoes.filter(item => item.status === "aprovada").length;
+
+        document.getElementById("rejectedCount").textContent =
+            solicitacoes.filter(item => item.status === "rejeitada").length;
+
+        if (!solicitacoes.length) {
+            requestList.innerHTML = `
+                <div class="empty">Nenhuma solicitação recebida ainda.</div>
+            `;
+            return;
+        }
+
+        requestList.innerHTML = solicitacoes.map(item => `
+            <article class="request-card">
+                <div class="request-top">
+                    <div>
+                        <h3>${escapar(item.nome_escola)}</h3>
+                        <p>Tipo: ${escapar(item.tipo)}</p>
+                        <p>Cidade: ${escapar(item.cidade)}</p>
+                        <p>E-mail: ${escapar(item.email_contato)}</p>
+                        <p>Mensagem: ${escapar(item.mensagem || "Nenhuma mensagem.")}</p>
+                        <p>Recebida em: ${new Date(item.created_at).toLocaleString("pt-BR")}</p>
+                    </div>
+
+                    <span class="status ${escapar(item.status)}">
+                        ${escapar(item.status)}
+                    </span>
+                </div>
+
+                ${item.status === "pendente" ? `
+                    <div class="request-actions">
+                        <button class="approve" data-action="approve" data-id="${item.id}">
+                            Aprovar escola
+                        </button>
+                        <button class="reject" data-action="reject" data-id="${item.id}">
+                            Rejeitar
+                        </button>
+                    </div>
+                ` : ""}
+            </article>
+        `).join("");
+    }
+
+    requestList.addEventListener("click", async event => {
+        const button = event.target.closest("button[data-action]");
+        if (!button) return;
+
+        const id = button.dataset.id;
+        const action = button.dataset.action;
+
+        if (action === "approve") {
+            await aprovarEscola(id, button);
+        } else if (action === "reject") {
+            await rejeitarEscola(id, button);
+        }
+    });
+
+    async function aprovarEscola(id, button) {
+        if (!confirm("Deseja aprovar esta escola?")) return;
+
+        button.disabled = true;
+        button.textContent = "Aprovando...";
+
+        const { error } = await client.rpc(
+            "aprovar_solicitacao_escola",
+            { p_id: id }
+        );
+
+        if (error) {
+            alert("Não foi possível aprovar a escola: " + error.message);
+            button.disabled = false;
+            button.textContent = "Aprovar escola";
+            console.error(error);
+            return;
+        }
+
+        alert("Escola aprovada com sucesso!");
+        await carregarSolicitacoes();
+    }
+
+    async function rejeitarEscola(id, button) {
+        if (!confirm("Deseja rejeitar esta solicitação?")) return;
+
+        button.disabled = true;
+        button.textContent = "Rejeitando...";
+
+        const { error } = await client.rpc(
+            "rejeitar_solicitacao_escola",
+            { p_id: id }
+        );
+
+        if (error) {
+            alert("Não foi possível rejeitar: " + error.message);
+            button.disabled = false;
+            button.textContent = "Rejeitar";
+            console.error(error);
+            return;
+        }
+
+        alert("Solicitação rejeitada.");
+        await carregarSolicitacoes();
+    }
+
+    document.getElementById("refreshButton").addEventListener(
+        "click",
+        carregarSolicitacoes
+    );
+
+    if (!client) {
+        loginMessage.textContent = "Conexão com Supabase não encontrada.";
+    } else {
+        verificarSessao();
+    }
+</script>
+
+</body>
+</html>

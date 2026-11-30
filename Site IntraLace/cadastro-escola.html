@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7efff">
+    <title>Cadastrar escola | IntraLace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="school-page">
+
+<header>
+    <div class="wrap nav">
+        <a class="brand" href="index.html">IntraLace</a>
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="desafio.html">Desafios</a>
+            <a href="como-funciona.html">Como funciona</a>
+            <a href="beneficios.html">Benefícios</a>
+            <a href="seguranca.html">Segurança</a>
+            <a href="escolas.html">Biblioteca de escolas</a>
+        </nav>
+        <a class="contact-link" href="contato.html">Contato</a>
+    </div>
+</header>
+
+<main class="wrap school-main">
+
+    <section class="school-intro">
+        <span class="school-tag">INTRALACE • INSTITUIÇÕES</span>
+        <h1>Conecte sua escola ao <span>IntraLace.</span></h1>
+        <p>
+            Cadastre sua instituição para que ela faça parte
+            da nossa rede de escolas e promova novas conexões entre alunos.
+        </p>
+    </section>
+
+    <section class="school-form-layout">
+
+        <div class="school-info">
+            <div class="school-info-icon">✦</div>
+            <h2>Faça parte dessa conexão.</h2>
+            <p>
+                Preencha os dados da instituição. Após o envio,
+                a escola será adicionada automaticamente à biblioteca.
+            </p>
+
+            <div class="school-info-item">
+                <span>01</span>
+                <div>
+                    <strong>Preenchimento</strong>
+                    <small>Informe os dados da instituição.</small>
+                </div>
+            </div>
+
+            <div class="school-info-item">
+                <span>02</span>
+                <div>
+                    <strong>Cadastro automático</strong>
+                    <small>Os dados serão salvos no IntraLace.</small>
+                </div>
+            </div>
+
+            <div class="school-info-item">
+                <span>03</span>
+                <div>
+                    <strong>Biblioteca atualizada</strong>
+                    <small>A escola aparecerá na biblioteca.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="school-form-card">
+            <div class="form-heading">
+                <span>CADASTRO INSTITUCIONAL</span>
+                <h2>Dados da escola</h2>
+                <p>Preencha as informações abaixo.</p>
+            </div>
+
+            <form id="schoolForm">
+
+                <div class="form-field">
+                    <label for="nome">Nome da instituição</label>
+                    <input type="text" id="nome" name="nome"
+                        placeholder="Ex.: Colégio IntraLace"
+                        required maxlength="150">
+                </div>
+
+                <div class="form-field">
+                    <label for="tipo">Tipo de instituição</label>
+                    <select id="tipo" name="tipo" required>
+                        <option value="">Selecione uma opção</option>
+                        <option value="Pública">Pública</option>
+                        <option value="Privada">Privada</option>
+                        <option value="Federal">Federal</option>
+                        <option value="Estadual">Estadual</option>
+                        <option value="Municipal">Municipal</option>
+                        <option value="Profissionalizante">Profissionalizante</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="cidade">Cidade</label>
+                    <input type="text" id="cidade" name="cidade"
+                        placeholder="Ex.: Camaçari"
+                        value="Camaçari" required maxlength="100">
+                </div>
+
+                <div class="form-field">
+                    <label for="estado">Estado (UF)</label>
+                    <input type="text" id="estado" name="estado"
+                        placeholder="Ex.: BA"
+                        value="BA" required maxlength="2">
+                </div>
+
+                <div class="form-field">
+                    <label for="email">E-mail institucional</label>
+                    <input type="email" id="email" name="email"
+                        placeholder="contato@escola.com.br"
+                        required maxlength="254">
+                </div>
+
+                <div class="form-field">
+                    <label for="mensagem">Descrição da instituição</label>
+                    <textarea id="mensagem" name="mensagem"
+                        placeholder="Conte um pouco sobre a instituição..."
+                        rows="4" maxlength="1000"></textarea>
+                </div>
+
+                <label class="school-consent">
+                    <input type="checkbox" name="autorizacao" required>
+                    <span>
+                        Autorizo o cadastro e a divulgação dessas
+                        informações na biblioteca pública do IntraLace.
+                    </span>
+                </label>
+
+                <button class="school-submit" type="submit">
+                    Cadastrar escola <span>→</span>
+                </button>
+
+                <div id="mensagemSucesso"
+                    class="mensagem-sucesso"
+                    role="status" aria-live="polite"
+                    style="display:none"></div>
+
+                <div id="mensagemErro"
+                    class="mensagem-erro"
+                    role="alert"
+                    style="display:none"></div>
+
+            </form>
+        </div>
+
+    </section>
+
+    <div class="school-back">
+        <a href="escolas.html">← Voltar para a biblioteca de escolas</a>
+    </div>
+
+</main>
+
+<footer class="school-footer">
+    IntraLace • Conexões reais começam aqui.
+</footer>
+
+<script src="js/cadastro.js"></script>
+
+</body>
+</html>
